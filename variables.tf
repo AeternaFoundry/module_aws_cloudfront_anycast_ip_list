@@ -6,12 +6,17 @@ Required:
     - name
 Optional:
     - tags
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     ip_count = number
     name     = string
     tags     = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
